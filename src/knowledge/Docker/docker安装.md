@@ -2,7 +2,7 @@
 title: Docker安装
 icon: laptop-code
 category:
-  - docker
+  - Docker
 ---
 
 ## 一，docker安装

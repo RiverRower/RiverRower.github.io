@@ -41,8 +41,15 @@ export default sidebar({
     {
       text: "Docker",
       icon: "book",
-      prefix: "docker/",
-      link: "docker/",
+      prefix: "Docker/",
+      link: "Docker/",
+      children: "structure",
+    },
+    {
+      text: "DesignMode",
+      icon: "book",
+      prefix: "DesignMode/",
+      link: "DesignMode/",
       children: "structure",
     },
   ]

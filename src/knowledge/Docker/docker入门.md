@@ -2,7 +2,7 @@
 title: Docker入门
 icon: laptop-code
 category:
-  - docker
+  - Docker
 ---
 
 # 一，基础篇
