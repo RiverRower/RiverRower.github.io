@@ -2,47 +2,28 @@ import { navbar } from "vuepress-theme-hope";
 
 export default navbar([
   "/",
-  "/demo/",
   "/knowledge/",
+  "/problemLog/",
+  "/interview/",
   {
-    text: "博文",
-    icon: "pen-to-square",
-    prefix: "/posts/",
+    text: "工具",
+    icon: "fluent:toolbox-12-filled",
+    prefix: "/tools/",
     children: [
       {
-        text: "苹果",
-        icon: "pen-to-square",
-        prefix: "apple/",
+        text: "在线工具",
         children: [
-          { text: "苹果1", icon: "pen-to-square", link: "1" },
-          { text: "苹果2", icon: "pen-to-square", link: "2" },
-          "3",
-          "4",
+          { text: "Json工具", link: "https://www.json.cn/" },
+          { text: "base64编解码", link: "https://www.jyshare.com/front-end/693/" },
+          { text: "时间戳转换", link: "https://www.beijing-time.org/shijianchuo/" },
+          { text: "unicode转换", link: "https://www.fulimama.com/unicode/" },
+          { text: "正则表达式", link: "https://www.sojson.com/regex/" },
+          { text: "md5加密", link: "https://www.toolkk.com/tools/md5-encrypt" },
+          { text: "流程图工具", link: "https://app.diagrams.net/" },
+          { text: "二维码", link: "https://cli.im/" },
+          { text: "文本对比", link: "https://www.jyshare.com/front-end/8006/" },
         ],
       },
-      {
-        text: "香蕉",
-        icon: "pen-to-square",
-        prefix: "banana/",
-        children: [
-          {
-            text: "香蕉 1",
-            icon: "pen-to-square",
-            link: "1",
-          },
-          {
-            text: "香蕉 2",
-            icon: "pen-to-square",
-            link: "2",
-          },
-          "3",
-          "4",
-        ],
-      },
-      { text: "樱桃", icon: "pen-to-square", link: "cherry" },
-      { text: "火龙果", icon: "pen-to-square", link: "dragonfruit" },
-      "tomato",
-      "strawberry",
     ],
   },
   {
