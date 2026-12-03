@@ -2,6 +2,7 @@
 title: JDBC 基础
 icon: fa6-brands:java
 category:
+  - 数据存储
   - MySQL
 ---
 

@@ -2,6 +2,7 @@
 title: 单例模式
 icon: carbon:locked
 category:
+  - 设计模式
   - DesignMode
 ---
 

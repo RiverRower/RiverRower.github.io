@@ -2,6 +2,7 @@
 title: Docker入门
 icon: logos:docker-icon
 category:
+  - 工程与运维
   - Docker
 ---
 

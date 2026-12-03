@@ -2,6 +2,7 @@
 title: TypeScript环境搭建
 icon: material-symbols:settings
 category:
+  - 前端
   - TypeScript
 ---
 

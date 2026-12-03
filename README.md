@@ -24,7 +24,7 @@ npm run docs:icons   # 重新生成离线图标清单（新增图标后必跑）
 src/
 ├── README.md            首页（layout: BlogHome）
 ├── intro.md             个人介绍页
-├── knowledge/           知识库：Web / TypeScript / MySQL / Redis / Nginx / Gradle / Docker / DesignMode
+├── knowledge/           知识库：Web / TypeScript / MySQL / Redis / Linux / Nginx / Gradle / Docker / DesignMode
 ├── interview/           面试指南
 ├── problemLog/          线上问题记录
 └── .vuepress/
@@ -45,11 +45,17 @@ src/
 title: 文章标题
 icon: laptop-code
 category:
+  - 工程与运维
   - Docker
 ---
 ```
 
-分类名使用固定写法：`Web`、`TypeScript`、`MySQL`、`Redis`、`Nginx`、`Gradle`、`Docker`、`DesignMode`、`Java`，以及栏目级的中文分类 `知识库`、`面试指南`、`线上问题记录`。目录索引页额外加 `index: false`，避免出现在文章列表里。
+`category` 统一写两级：
+
+- 一级是领域分组，只用四个值：`前端`、`数据存储`、`工程与运维`、`设计模式`；
+- 二级是专题：`Web`、`TypeScript`、`MySQL`、`Redis`、`Linux`、`Nginx`、`Gradle`、`Docker`、`DesignMode`。
+
+这样 `/category/前端/` 这类一级分类页会自动聚合该领域下的全部文章，侧边栏也按同一套分组折叠。新增专题时不需要改侧边栏结构，挂到已有领域下即可。栏目级分类（`知识库`、`面试指南`、`线上问题记录`）保持中文不变。目录索引页额外加 `index: false`。
 
 ## 图标
 
@@ -63,6 +69,16 @@ category:
 
 **新增文章用了新图标后，必须执行 `npm run docs:icons` 重新生成 `icons.ts`，否则该图标无法离线解析，会尝试回落到 `api.iconify.design`。**
 
+## 外链图片
+
+`src/.vuepress/config.ts` 里给全站加了 `<meta name="referrer" content="no-referrer">`。语雀图床（`cdn.nlark.com`）开了防盗链，带本站 Referer 请求会返回 403，去掉 Referer 才是 200，所以这是 Gradle / Nginx / Redis / Linux 四篇里 169 张语雀配图能显示的前提。删掉这条 meta，这些图会全部变成裂图。
+
+## 侧边栏多组展开
+
+主题默认是手风琴：展开一个分组会收起其他分组，且没有配置项可关。`scripts/patch-theme-sidebar.mjs` 对主题预打包产物做定点替换，把展开状态从单个索引改成集合，多个分组可以同时展开；脚本挂在 `postinstall` 上，`npm install` / `npm ci` 后自动执行，已打过会跳过。
+
+升级 `vuepress-theme-hope` 后如果脚本提示「片段缺失」，说明打包结构变了，补丁会被跳过（侧边栏退回手风琴行为，不影响构建），需要重新对照新产物调整替换片段。
+
 ## 部署
 
 推送到 `main` 后，GitHub Actions（`.github/workflows/deploy-docs.yml`）会构建并推送到 `gh-pages` 分支。
@@ -74,7 +90,7 @@ category:
 - `src/knowledge/Docker/docker入门.md` 单篇 11 万字符、产出页面约 670KB，需要按「安装 / 镜像 / 容器 / 网络 / 数据卷 / Compose」拆成多篇。
 - `interview/base/`、`knowledge/DesignMode/PrototypePattern.md`、`problemLog/` 目前是空页，待补内容；在补齐前可加 `index: false` 避免出现在文章列表。
 - `knowledge/MySQL/MySQL基础.md` 有 2 处配图原文件缺失（原 Typora 路径 `typora_image/`），源码里留了注释占位，待补图。
-- `knowledge/Gradle`、`Nginx`、`Redis` 三篇的配图仍指向语雀 CDN（`cdn.nlark.com`），CDN 失效或限流时需要本地化到各自 `images/` 目录。
+- `knowledge/Gradle`、`Nginx`、`Redis`、`Linux` 四篇的配图仍指向语雀 CDN（`cdn.nlark.com`，共 169 张），CDN 失效或限流时需要本地化到各自 `images/` 目录。
 
 ## 依赖说明
 

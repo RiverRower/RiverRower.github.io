@@ -2,6 +2,7 @@
 title: MySQL 基础
 icon: material-symbols:database
 category:
+  - 数据存储
   - MySQL
 ---
 

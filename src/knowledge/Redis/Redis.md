@@ -2,6 +2,7 @@
 title: Redis
 icon: logos:redis
 category:
+  - 数据存储
   - Redis
 ---
 

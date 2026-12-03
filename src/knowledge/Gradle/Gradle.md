@@ -2,6 +2,7 @@
 title: Gradle 构建工具
 icon: logos:gradle
 category:
+  - 工程与运维
   - Gradle
 ---
 

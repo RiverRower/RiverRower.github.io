@@ -2,6 +2,7 @@
 title: Docker安装
 icon: material-symbols:download
 category:
+  - 工程与运维
   - Docker
 ---
 
