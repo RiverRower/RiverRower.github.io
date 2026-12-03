@@ -10,9 +10,10 @@
 ## 常用命令
 
 ```bash
-npm install        # 安装依赖
-npm run docs:dev   # 本地开发，默认 http://localhost:8080
-npm run docs:build # 构建静态站点，产物在 src/.vuepress/dist
+npm install          # 安装依赖
+npm run docs:dev     # 本地开发，默认 http://localhost:8080
+npm run docs:build   # 构建静态站点，产物在 src/.vuepress/dist
+npm run docs:icons   # 重新生成离线图标清单（新增图标后必跑）
 ```
 
 只改了主题或配置、本地样式异常时，用 `npm run docs:clean-dev` 清缓存后重启。
@@ -23,7 +24,7 @@ npm run docs:build # 构建静态站点，产物在 src/.vuepress/dist
 src/
 ├── README.md            首页（layout: BlogHome）
 ├── intro.md             个人介绍页
-├── knowledge/           知识库：Web / TypeScript / Docker / DesignMode
+├── knowledge/           知识库：Web / TypeScript / MySQL / Redis / Nginx / Gradle / Docker / DesignMode
 ├── interview/           面试指南
 ├── problemLog/          线上问题记录
 └── .vuepress/
@@ -48,7 +49,19 @@ category:
 ---
 ```
 
-分类名使用固定写法：`Web`、`TypeScript`、`Docker`、`DesignMode`、`Java`，以及栏目级的中文分类 `知识库`、`面试指南`、`线上问题记录`。目录索引页额外加 `index: false`，避免出现在文章列表里。
+分类名使用固定写法：`Web`、`TypeScript`、`MySQL`、`Redis`、`Nginx`、`Gradle`、`Docker`、`DesignMode`、`Java`，以及栏目级的中文分类 `知识库`、`面试指南`、`线上问题记录`。目录索引页额外加 `index: false`，避免出现在文章列表里。
+
+## 图标
+
+图标来自 Iconify 图标库，名称写成 `图标集:图标名`（如 `logos:docker-icon`），省略前缀时默认补 `fa6-solid:`。
+
+图标运行时和图标数据都在本地打包，不请求任何 CDN：
+
+- 运行配置见 `src/.vuepress/theme.ts` 的 `plugins.icon`：`type: "iconify"` 指定渲染成 `<iconify-icon>`，`assets: false` 关掉插件默认的资源注入（否则会注入 jsdelivr 上的运行时）。
+- 图标数据在 `src/.vuepress/client.ts` 中通过 `addCollection` 离线注册，数据来自 `src/.vuepress/icons.ts`。
+- `icons.ts` 由 `scripts/build-icons.mjs` 扫描全站图标后生成，只打包实际用到的图标（26 个约 22KB）。
+
+**新增文章用了新图标后，必须执行 `npm run docs:icons` 重新生成 `icons.ts`，否则该图标无法离线解析，会尝试回落到 `api.iconify.design`。**
 
 ## 部署
 
@@ -60,6 +73,8 @@ category:
 
 - `src/knowledge/Docker/docker入门.md` 单篇 11 万字符、产出页面约 670KB，需要按「安装 / 镜像 / 容器 / 网络 / 数据卷 / Compose」拆成多篇。
 - `interview/base/`、`knowledge/DesignMode/PrototypePattern.md`、`problemLog/` 目前是空页，待补内容；在补齐前可加 `index: false` 避免出现在文章列表。
+- `knowledge/MySQL/MySQL基础.md` 有 2 处配图原文件缺失（原 Typora 路径 `typora_image/`），源码里留了注释占位，待补图。
+- `knowledge/Gradle`、`Nginx`、`Redis` 三篇的配图仍指向语雀 CDN（`cdn.nlark.com`），CDN 失效或限流时需要本地化到各自 `images/` 目录。
 
 ## 依赖说明
 

@@ -1,6 +1,6 @@
 ---
 title: Docker安装
-icon: laptop-code
+icon: material-symbols:download
 category:
   - Docker
 ---

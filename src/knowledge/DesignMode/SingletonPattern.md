@@ -1,6 +1,6 @@
 ---
 title: 单例模式
-icon: laptop-code
+icon: carbon:locked
 category:
   - DesignMode
 ---

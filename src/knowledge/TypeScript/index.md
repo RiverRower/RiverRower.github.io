@@ -1,7 +1,7 @@
 ---
 title: TypeScript
 index: false
-icon: book
+icon: logos:typescript-icon
 category:
   - TypeScript
 ---

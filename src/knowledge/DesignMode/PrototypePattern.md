@@ -1,6 +1,6 @@
 ---
 title: 原型模式
-icon: laptop-code
+icon: carbon:copy
 category:
   - DesignMode
 ---

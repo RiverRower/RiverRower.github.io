@@ -1,6 +1,6 @@
 ---
 title: CSS
-icon: laptop-code
+icon: logos:css-3
 category:
   - Web
 ---

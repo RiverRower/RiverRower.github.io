@@ -1,6 +1,6 @@
 ---
 title: TypeScript环境搭建
-icon: laptop-code
+icon: material-symbols:settings
 category:
   - TypeScript
 ---

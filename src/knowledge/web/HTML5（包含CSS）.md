@@ -1,6 +1,6 @@
 ---
 title: HTML5（包含CSS）
-icon: laptop-code
+icon: logos:html-5
 category:
   - Web
 ---

@@ -1,7 +1,7 @@
 ---
 title: Docker
 index: false
-icon: book
+icon: logos:docker-icon
 category:
   - Docker
 ---

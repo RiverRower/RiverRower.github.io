@@ -141,6 +141,9 @@ export default hopeTheme({
 
     icon: {
       prefix: "fa6-solid:",
+      // 图标运行时与图标数据均由 client.ts 本地打包，故显式指定类型并关闭 CDN 资源注入
+      type: "iconify",
+      assets: false,
     },
 
     // 如果你需要 PWA。安装 @vuepress/plugin-pwa 并取消下方注释

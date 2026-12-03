@@ -1,6 +1,6 @@
 ---
 title: HTML
-icon: laptop-code
+icon: logos:html-5
 category:
   - Web
 ---

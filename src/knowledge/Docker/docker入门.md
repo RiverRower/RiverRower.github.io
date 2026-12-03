@@ -1,6 +1,6 @@
 ---
 title: Docker入门
-icon: laptop-code
+icon: logos:docker-icon
 category:
   - Docker
 ---

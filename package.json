@@ -8,10 +8,21 @@
   "scripts": {
     "docs:build": "vuepress-vite build src",
     "docs:clean-dev": "vuepress-vite dev src --clean-cache",
-    "docs:dev": "vuepress-vite dev src"
+    "docs:dev": "vuepress-vite dev src",
+    "docs:icons": "node scripts/build-icons.mjs"
   },
   "devDependencies": {
+    "@iconify-json/carbon": "^1.2.30",
+    "@iconify-json/codicon": "^1.2.79",
+    "@iconify-json/dashicons": "^1.2.1",
+    "@iconify-json/devicon": "^1.2.87",
+    "@iconify-json/fa6-brands": "^1.2.6",
+    "@iconify-json/fa6-solid": "^1.2.4",
+    "@iconify-json/fluent": "^1.2.62",
+    "@iconify-json/logos": "^1.2.21",
+    "@iconify-json/material-symbols": "^1.2.101",
     "@vuepress/bundler-vite": "2.0.0-rc.21",
+    "iconify-icon": "^3.0.5",
     "sass-embedded": "^1.86.3",
     "vue": "^3.5.13",
     "vuepress": "2.0.0-rc.21",

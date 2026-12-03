@@ -1,7 +1,7 @@
 ---
 title: 前端基础
 index: false
-icon: book
+icon: logos:javascript
 category:
   - Web
 ---
