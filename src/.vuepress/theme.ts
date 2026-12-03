@@ -4,18 +4,20 @@ import navbar from "./navbar.js";
 import sidebar from "./sidebar.js";
 
 export default hopeTheme({
-  hostname: "https://mister-hope.github.io",
+  // 站点域名，用于生成 permalink、sitemap 与 SEO 元信息
+  hostname: "https://riverrower.github.io",
 
   author: {
     name: "行舟",
-    url: "https://mister-hope.com",
+    url: "https://github.com/RiverRower",
   },
 
-  logo: "https://theme-hope-assets.vuejs.press/logo.svg",
+  logo: "/logo.svg",
 
-  repo: "vuepress-theme-hope/vuepress-theme-hope",
+  repo: "RiverRower/RiverRower.github.io",
 
   docsDir: "src",
+  docsBranch: "main",
 
   // 导航栏
   navbar,
@@ -24,7 +26,7 @@ export default hopeTheme({
   sidebar,
 
   // 页脚
-  footer: "默认页脚",
+  footer: "以技术为舟，渡向未知之境",
   displayFooter: true,
 
   // 博客相关
@@ -32,19 +34,19 @@ export default hopeTheme({
     description: "一个后端开发者",
     intro: "/intro.html",
     medias: {
-      Gitee: "https://gitee.com/s_n_h",
+      GitHub: "https://github.com/RiverRower",
     },
   },
 
-  // 加密配置
-  encrypt: {
-    config: {
-      "/demo/encrypt.html": {
-        hint: "Password: 1234",
-        password: "1234",
-      },
-    },
-  },
+  // 加密配置（按需为私密文章开启）
+  // encrypt: {
+  //   config: {
+  //     "/notes/private.html": {
+  //       hint: "请输入密码",
+  //       password: "****",
+  //     },
+  //   },
+  // },
 
   // 多语言配置
   metaLocales: {
@@ -54,20 +56,16 @@ export default hopeTheme({
   // 如果想要实时查看任何改变，启用它。注: 这对更新性能有很大负面影响
   // hotReload: true,
 
-  // 此处开启了很多功能用于演示，你应仅保留用到的功能。
+  // 仅保留实际用到的 Markdown 增强能力
   markdown: {
     align: true,
     attrs: true,
     codeTabs: true,
-    component: true,
-    demo: true,
     figure: true,
     gfm: true,
     imgLazyload: true,
     imgSize: true,
-    include: true,
     mark: true,
-    plantuml: true,
     spoiler: true,
     stylize: [
       {

@@ -2,7 +2,7 @@
 title: HTML5（包含CSS）
 icon: laptop-code
 category:
-  - web
+  - Web
 ---
 
 ## 一，认识HTML5及新标签

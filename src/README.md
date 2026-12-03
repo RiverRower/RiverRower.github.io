@@ -3,46 +3,35 @@ home: true
 layout: BlogHome
 icon: house
 title: 主页
-heroImage: https://theme-hope-assets.vuejs.press/logo.svg
+heroImage: /logo.png
 heroText: 行舟
 heroFullScreen: true
 tagline: 以技术为舟，渡向未知之境
 projects:
-  - icon: folder-open
-    name: 项目名称
-    desc: 项目详细描述
-    link: https://你的项目链接
+  - icon: book
+    name: 知识库
+    desc: 前端基础、TypeScript、Docker、设计模式的学习笔记
+    link: /knowledge/
+
+  - icon: devicon:java
+    name: 面试指南
+    desc: Java 及相关技术栈的面试知识梳理
+    link: /interview/
+
+  - icon: codicon:debug
+    name: 线上问题记录
+    desc: 生产环境问题排查的过程与结论
+    link: /problemLog/
 
   - icon: link
-    name: 链接名称
-    desc: 链接详细描述
-    link: https://链接地址
+    name: GitHub
+    desc: 源码与更多仓库
+    link: https://github.com/RiverRower
 
   - icon: book
-    name: 书籍名称
-    desc: 书籍详细描述
-    link: https://你的书籍链接
+    name: Theme Hope 文档
+    desc: 本站所用主题的使用文档
+    link: https://theme-hope.vuejs.press/zh/
 
-  - icon: newspaper
-    name: 文章名称
-    desc: 文章详细描述
-    link: https://你的文章链接
-
-  - icon: user-group
-    name: 伙伴名称
-    desc: 伙伴详细介绍
-    link: https://你的伙伴链接
-
-  - icon: https://theme-hope-assets.vuejs.press/logo.svg
-    name: 自定义项目
-    desc: 自定义详细介绍
-    link: https://你的自定义链接
-
-footer: 自定义你的页脚文字
+footer: 以技术为舟，渡向未知之境
 ---
-
-这是一个博客主页的案例。
-
-要使用此布局，你应该在页面前端设置 `layout: BlogHome` 和 `home: true`。
-
-相关配置文档请见 [博客主页](https://theme-hope.vuejs.press/zh/guide/blog/home.html)。

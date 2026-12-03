@@ -2,7 +2,7 @@
 title: HTML
 icon: laptop-code
 category:
-  - web
+  - Web
 ---
 
 ## 一，HTML定义

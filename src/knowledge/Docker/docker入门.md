@@ -16,27 +16,27 @@ category:
 假定您在开发一个尚硅谷的谷粒商城，您使用的是一台笔记本电脑而且您的开发环境具有特定的配置。其他开发人员身处的环境配置也各有不同。您正在开发的应用依赖于您当前的配置且还要依赖于某些配置文件。此外，您的企业还拥有标准化的测试和生产环境，且具有自身的配置和一系列支持文件。您希望尽可能多在本地模拟这些环境而不产生重新创建服务器环境的开销。请问？
 您要如何确保应用能够在这些环境中运行和通过质量检测？并且在部署过程中不出现令人头疼的版本、配置问题，也无需重新编写代码和进行故障修复？
 
-答案就是使用容器。Docker之所以发展如此迅速，也是因为它对此给出了一个标准化的解决方案-----<font color="red">系统平滑移植，容器虚拟化技术</font>。
+答案就是使用容器。Docker之所以发展如此迅速，也是因为它对此给出了一个标准化的解决方案-----<span style="color:red;">系统平滑移植，容器虚拟化技术</span>。
 
-环境配置相当麻烦，换一台机器，就要重来一次，费力费时。很多人想到，能不能从根本上解决问题，<font color="red">软件可以带环境安装</font>？也就是说，<font color="red">安装的时候，把原始环境一模一样地复制过来。开发人员利用 Docker 可以消除协作编码时“在我的机器上可正常工作”的问题</font>。
+环境配置相当麻烦，换一台机器，就要重来一次，费力费时。很多人想到，能不能从根本上解决问题，<span style="color:red;">软件可以带环境安装</span>？也就是说，<span style="color:red;">安装的时候，把原始环境一模一样地复制过来。开发人员利用 Docker 可以消除协作编码时“在我的机器上可正常工作”的问题</span>。
 
 ![image-20240117203957334](./images/image-20240117203957334.png)
 
-之前在服务器配置一个应用的运行环境，要安装各种软件，就拿尚硅谷电商项目的环境来说，Java/RabbitMQ/MySQL/JDBC驱动包等。安装和配置这些东西有多麻烦就不说了，它还不能跨平台。假如我们是在 Windows 上安装的这些环境，到了 Linux 又得重新装。况且就算不跨操作系统，换另一台同样操作系统的服务器，要<font color="red">移植</font>应用也是非常麻烦的。
-传统上认为，软件编码开发/测试结束后，所产出的成果即是程序或是能够编译执行的二进制字节码等(java为例)。而为了让这些程序可以顺利执行，<font color="blue">开发团队也得准备完整的部署文件，让维运团队得以部署应用程式，开发需要清楚的告诉运维部署团队，用的全部配置文件+所有软件环境。不过，即便如此，仍然常常发生部署失败的状况</font>。Docker的出现<font color="red">使得Docker得以打破过去「程序即应用」的观念。透过镜像(./images)将作业系统核心除外，运作应用程式所需要的系统环境，由下而上打包，达到应用程式跨平台间的无缝接轨运作</font>。
+之前在服务器配置一个应用的运行环境，要安装各种软件，就拿尚硅谷电商项目的环境来说，Java/RabbitMQ/MySQL/JDBC驱动包等。安装和配置这些东西有多麻烦就不说了，它还不能跨平台。假如我们是在 Windows 上安装的这些环境，到了 Linux 又得重新装。况且就算不跨操作系统，换另一台同样操作系统的服务器，要<span style="color:red;">移植</span>应用也是非常麻烦的。
+传统上认为，软件编码开发/测试结束后，所产出的成果即是程序或是能够编译执行的二进制字节码等(java为例)。而为了让这些程序可以顺利执行，<span style="color:blue;">开发团队也得准备完整的部署文件，让维运团队得以部署应用程式，开发需要清楚的告诉运维部署团队，用的全部配置文件+所有软件环境。不过，即便如此，仍然常常发生部署失败的状况</span>。Docker的出现<span style="color:red;">使得Docker得以打破过去「程序即应用」的观念。透过镜像(./images)将作业系统核心除外，运作应用程式所需要的系统环境，由下而上打包，达到应用程式跨平台间的无缝接轨运作</span>。
 
 #### 1.1.1.2，Docker理念
 
-<font color="red">Docker是基于Go语言实现的云开源项目。</font>
-Docker的主要目标是“Build，Ship and Run Any App,Anywhere”，也就是通过对应用组件的封装、分发、部署、运行等生命周期的管理，使用户的APP（可以是一个WEB应用或数据库应用等等）及其运行环境能够做到<font color="red">“一次镜像，处处运行”</font>。
+<span style="color:red;">Docker是基于Go语言实现的云开源项目。</span>
+Docker的主要目标是“Build，Ship and Run Any App,Anywhere”，也就是通过对应用组件的封装、分发、部署、运行等生命周期的管理，使用户的APP（可以是一个WEB应用或数据库应用等等）及其运行环境能够做到<span style="color:red;">“一次镜像，处处运行”</span>。
 
 ![image-20240117205223835](./images/image-20240117205223835.png)
 
-<font color="blue">Linux容器技术的出现就解决了这样一个问题，而 Docker 就是在它的基础上发展过来的。</font>将应用打成镜像，通过镜像成为运行在Docker容器上面的实例，而 Docker容器在任何操作系统上都是一致的，这就实现了跨平台、跨服务器。<font color="red">只需要一次配置好环境，换到别的机子上就可以一键部署好，大大简化了操作。</font>
+<span style="color:blue;">Linux容器技术的出现就解决了这样一个问题，而 Docker 就是在它的基础上发展过来的。</span>将应用打成镜像，通过镜像成为运行在Docker容器上面的实例，而 Docker容器在任何操作系统上都是一致的，这就实现了跨平台、跨服务器。<span style="color:red;">只需要一次配置好环境，换到别的机子上就可以一键部署好，大大简化了操作。</span>
 
 #### 1.1.1.3, 一句话
 
-解决了<font color="red">运行环境和配置问题</font>的<font color="red">软件容器</font>，方便做持续集成并有助于整体发布的容器虚拟化技术
+解决了<span style="color:red;">运行环境和配置问题</span>的<span style="color:red;">软件容器</span>，方便做持续集成并有助于整体发布的容器虚拟化技术
 
 
 
@@ -71,10 +71,10 @@ Docker的主要目标是“Build，Ship and Run Any App,Anywhere”，也就是�
 #### 1.1.2.2，容器虚拟化技术
 
 由于前面虚拟机存在某些缺点，Linux发展出了另一种虚拟化技术：
-<font color="blue">Linux容器(Linux Containers，缩写为 LXC)</font>
+<span style="color:blue;">Linux容器(Linux Containers，缩写为 LXC)</span>
 Linux容器是与系统其他部分隔离开的一系列进程，从另一个镜像运行，并由该镜像提供支持进程所需的全部文件。容器提供的镜像包含了应用的所有依赖项，因而在从开发到测试再到生产的整个过程中，它都具有可移植性和一致性。
 
-<font color="red">Linux 容器不是模拟一个完整的操作系统而是对进程进行隔离</font>。有了容器，就可以将软件运行所需的所有资源打包到一个隔离的容器中。<font color="blue">容器与虚拟机不同，不需要捆绑一整套操作系统</font>，只需要软件工作所需的库资源和设置。系统因此而变得高效轻量并保证部署在任何环境中的软件都能始终如一地运行。
+<span style="color:red;">Linux 容器不是模拟一个完整的操作系统而是对进程进行隔离</span>。有了容器，就可以将软件运行所需的所有资源打包到一个隔离的容器中。<span style="color:blue;">容器与虚拟机不同，不需要捆绑一整套操作系统</span>，只需要软件工作所需的库资源和设置。系统因此而变得高效轻量并保证部署在任何环境中的软件都能始终如一地运行。
 
 ![](./images/1705499748165.jpg)
 
@@ -87,7 +87,7 @@ Docker 容器是在操作系统层面上实现虚拟化，直接复用本地主�
 比较了 Docker 和传统虚拟化方式的不同之处：
 1.  传统虚拟机技术是虚拟出一套硬件后，在其上运行一个完整操作系统，在该系统上再运行所需应用进程；
 
-2. 容器内的应用进程直接运行于宿主的内核，容器内没有自己的内核<font color="red">且也没有进行硬件虚拟</font>。因此容器要比传统虚拟机更为轻便。
+2. 容器内的应用进程直接运行于宿主的内核，容器内没有自己的内核<span style="color:red;">且也没有进行硬件虚拟</span>。因此容器要比传统虚拟机更为轻便。
 
 3. 每个容器之间互相隔离，每个容器有自己的文件系统 ，容器之间进程不会相互影响，能区分计算资源。
 
@@ -113,7 +113,7 @@ Docker 容器是在操作系统层面上实现虚拟化，直接复用本地主�
 
 ### 1.2.1，前提说明
 
-- <font color="blue">CentOS Docker 安装</font>
+- <span style="color:blue;">CentOS Docker 安装</span>
 
   Docker并非是一个通用的容器工具，它依赖于已存在并运行的 Linux 内核环境。
 
@@ -125,11 +125,11 @@ Docker 容器是在操作系统层面上实现虚拟化，直接复用本地主�
 
   在 Windows 上部署 Docker 的方法都是先安装一个虚拟机，并在安装 Linux 系统的虚拟机中运行 Docker。
 
-- <font color="blue">前提条件</font>
+- <span style="color:blue;">前提条件</span>
 
   目前，CentOS 仅发行版本中的内核支持 Docker。Docker 运行在CentOS 7 (64-bit)上，要求系统为64位、Linux系统内核版本为 3.8以上，这里选用Centos7.x。
 
-- <font color="blue">查看自己的内核</font>
+- <span style="color:blue;">查看自己的内核</span>
 
   uname命令用于打印当前系统相关信息（内核版本号、硬件架构、主机名称和操作系统类型等）。
 
@@ -139,9 +139,9 @@ Docker 容器是在操作系统层面上实现虚拟化，直接复用本地主�
 
 - 镜像(image)
 
-  Docker 镜像（Image）就是一个<font color="red">只读</font>的模板。镜像可以用来创建 Docker 容器，<font color="red">一个镜像可以创建很多容器</font>。
+  Docker 镜像（Image）就是一个<span style="color:red;">只读</span>的模板。镜像可以用来创建 Docker 容器，<span style="color:red;">一个镜像可以创建很多容器</span>。
   它也相当于是一个root文件系统。比如官方镜像 centos:7 就包含了完整的一套 centos:7 最小系统的 root 文件系统。
-  相当于容器的“源代码”，<font color="red">docker镜像文件类似于Java的类模板，而docker容器实例类似于java中new出来的实例对象</font>。
+  相当于容器的“源代码”，<span style="color:red;">docker镜像文件类似于Java的类模板，而docker容器实例类似于java中new出来的实例对象</span>。
 
   <table algin="center">
     <tbody>
@@ -165,17 +165,17 @@ Docker 容器是在操作系统层面上实现虚拟化，直接复用本地主�
 
 - 容器(container)
 
-    1. <font color="blue">从面向对象角度</font>
+    1. <span style="color:blue;">从面向对象角度</span>
 
-       Docker 利用容器（Container）独立运行的一个或一组应用，应用程序或服务运行在容器里面，容器就类似于一个虚拟化的运行环境，<font color="red">容器是用镜像创建的运行实例</font>。就像是Java中的类和实例对象一样，镜像是静态的定义，容器是镜像运行时的实体。容器为镜像提供了一个标准的和隔离的运行环境，它可以被启动、开始、停止、删除。每个容器都是相互隔离的、保证安全的平台
+       Docker 利用容器（Container）独立运行的一个或一组应用，应用程序或服务运行在容器里面，容器就类似于一个虚拟化的运行环境，<span style="color:red;">容器是用镜像创建的运行实例</span>。就像是Java中的类和实例对象一样，镜像是静态的定义，容器是镜像运行时的实体。容器为镜像提供了一个标准的和隔离的运行环境，它可以被启动、开始、停止、删除。每个容器都是相互隔离的、保证安全的平台
 
-    2. <font color="blue">从镜像容器角度</font>
+    2. <span style="color:blue;">从镜像容器角度</span>
 
-       <font color="red">可以把容器看做是一个简易版的 Linux 环境</font>（包括root用户权限、进程空间、用户空间和网络空间等）和运行在其中的应用程序。
+       <span style="color:red;">可以把容器看做是一个简易版的 Linux 环境</span>（包括root用户权限、进程空间、用户空间和网络空间等）和运行在其中的应用程序。
 
 - 仓库(repository)
 
-  仓库（Repository）是<font color="red">集中存放镜像</font>文件的场所。
+  仓库（Repository）是<span style="color:red;">集中存放镜像</span>文件的场所。
 
 
 
@@ -187,41 +187,41 @@ Docker公司提供的官方registry被称为Docker Hub，存放各种镜像模�
 
 
 仓库分为公开仓库（Public）和私有仓库（Private）两种形式。
-<font color="red">最大的公开仓库是 Docker Hub(https://hub.docker.com/)</font>，
+<span style="color:red;">最大的公开仓库是 Docker Hub(https://hub.docker.com/)</span>，
 存放了数量庞大的镜像供用户下载。国内的公开仓库包括阿里云 、网易云等
 
 - 小总结
 
-  <font color="blue">需要正确的理解仓库/镜像/容器这几个概念:</font>
+  <span style="color:blue;">需要正确的理解仓库/镜像/容器这几个概念:</span>
   Docker 本身是一个容器运行载体或称之为管理引擎。我们把应用程序和配置依赖打包好形成一个可交付的运行环境，这个打包好的运行环境就是image镜像文件。只有通过这个镜像文件才能生成Docker容器实例(类似Java中new出来一个对象)。
 
   image文件可以看作是容器的模板。Docker 根据 image 文件生成容器的实例。同一个 image 文件，可以生成多个同时运行的容器实例。
 
-    - <font color="blue">镜像文件</font>
+    - <span style="color:blue;">镜像文件</span>
 
       image 文件生成的容器实例，本身也是一个文件，称为镜像文件。
 
-    - <font color="blue">容器实例</font>
+    - <span style="color:blue;">容器实例</span>
 
       一个容器运行一种服务，当我们需要的时候，就可以通过docker客户端创建一个对应的运行实例，也就是我们的容器
 
-    - <font color="blue">仓库</font>
+    - <span style="color:blue;">仓库</span>
 
       就是放一堆镜像的地方，我们可以把镜像发布到仓库中，需要的时候再从仓库中拉下来就可以了。
 
-- <font color="red">Docker 平台架构图解(入门版)</font>
+- <span style="color:red;">Docker 平台架构图解(入门版)</span>
 
   ![](./images/1705557353718.jpg)
 
     - Docker 工作原理
 
-      Docker是一个Client-Server结构的系统，Docker守护进程运行在主机上， 然后通过Socket连接从客户端访问，守护进程从客户端接受命令并管理运行在主机上的容器。 <font color="red">容器，是一个运行时环境，就是我们前面说到的集装箱。可以对比mysql演示对比讲解</font>。
+      Docker是一个Client-Server结构的系统，Docker守护进程运行在主机上， 然后通过Socket连接从客户端访问，守护进程从客户端接受命令并管理运行在主机上的容器。 <span style="color:red;">容器，是一个运行时环境，就是我们前面说到的集装箱。可以对比mysql演示对比讲解</span>。
 
       ![](./images/1705557452731.jpg)
 
 ### 1.2.3，Docker平台架构图解(架构版)
 
-<font color="red">首次懵逼正常，后续深入，先有大概轮廓，混个眼熟</font>
+<span style="color:red;">首次懵逼正常，后续深入，先有大概轮廓，混个眼熟</span>
 
 - 整体架构及底层通信原理简述
 
@@ -373,11 +373,11 @@ docker run hello-world
 
 ### 1.2.7，底层原理
 
-1. <font color="blue">docker 有着比虚拟机更少的抽象层</font>
+1. <span style="color:blue;">docker 有着比虚拟机更少的抽象层</span>
 
    由于docker不需要Hypervisor(虚拟机)实现硬件资源虚拟化,运行在docker容器上的程序直接使用的都是实际物理机的硬件资源。因此在CPU、内存利用率上docker将会在效率上有明显优势。
 
-2. <font color="blue">docker利用的是宿主机的内核，而不需要加载操作系统OS内核</font>
+2. <span style="color:blue;">docker利用的是宿主机的内核，而不需要加载操作系统OS内核</span>
 
    当新建一个容器时,docker不需要和虚拟机一样重新加载一个操作系统内核。进而避免引寻、加载操作系统内核返回等比较费时费资源的过程,当新建一个虚拟机时,虚拟机软件需要加载OS,返回新建过程是分钟级别的。而docker由于直接利用宿主机的操作系统,则省略了返回过程,因此新建一个docker容器只需要几秒钟。
 
@@ -430,7 +430,7 @@ docker run hello-world
 
 同一仓库源可以有多个 TAG版本，代表这个仓库源的不同个版本，我们使用 REPOSITORY:TAG 来定义不同的镜像。
 
-<font color="red">如果你不指定一个镜像的版本标签，例如你只使用 ubuntu，docker 将默认使用 ubuntu:latest 镜像</font>
+<span style="color:red;">如果你不指定一个镜像的版本标签，例如你只使用 ubuntu，docker 将默认使用 ubuntu:latest 镜像</span>
 
 
 
@@ -540,14 +540,14 @@ docker run hello-world
 
 - docker rm 容器ID（删除已停止的容器）
 
-    - <font color="red">一次性删除多个容器实例</font>
+    - <span style="color:red;">一次性删除多个容器实例</span>
 
       ```shell
       docker rm -f $(docker ps -a -q)
       docker ps -a -qxargs docker rm
       ```
 
-- <font color="red">重要</font>
+- <span style="color:red;">重要</span>
 
     - 启动守护式容器（后台服务器）
 
@@ -557,16 +557,16 @@ docker run hello-world
 
         - docker run -d centos
 
-          问题：然后docker ps -a 进行查看, <font color="blue">会发现容器已经退出</font>
-          很重要的要说明的一点: <font color="red">Docker容器后台运行,就必须有一个前台进程</font>.
-          容器运行的命令如果不是那些<font color="red">一直挂起的命令</font>（比如运行top，tail），就是会自动退出的。
+          问题：然后docker ps -a 进行查看, <span style="color:blue;">会发现容器已经退出</span>
+          很重要的要说明的一点: <span style="color:red;">Docker容器后台运行,就必须有一个前台进程</span>.
+          容器运行的命令如果不是那些<span style="color:red;">一直挂起的命令</span>（比如运行top，tail），就是会自动退出的。
 
           这个是docker的机制问题,比如你的web容器,我们以nginx为例，正常情况下,
           我们配置启动服务只需要启动响应的service即可。例如service nginx start
           但是,这样做,nginx为后台进程模式运行,就导致docker前台没有运行的应用,
           这样的容器后台启动后,会立即自杀因为他觉得他没事可做了.
-          所以，最佳的解决方案是,<font color="red">将你要运行的程序以前台进程的形式运行，
-          常见就是命令行模式，表示我还有交互操作，别中断</font>
+          所以，最佳的解决方案是,<span style="color:red;">将你要运行的程序以前台进程的形式运行，
+          常见就是命令行模式，表示我还有交互操作，别中断</span>
 
         - 演示
 
@@ -699,20 +699,20 @@ wait      Block until a container stops, then print its exit code   # 截取容�
 
 #### 1.4.1.3，UnionFS（联合文件系统）
 
-UnionFS（联合文件系统）：Union文件系统（UnionFS）是一种分层、轻量级并且高性能的文件系统，它支持<font color="red">对文件系统的修改作为一次提交来一层层的叠加</font>，同时可以将不同目录挂载到同一个虚拟文件系统下(unite several directories into a single virtual filesystem)。Union 文件系统是 Docker 镜像的基础。<font color="blue">镜像可以通过分层来进行继承</font>，基于基础镜像（没有父镜像），可以制作各种具体的应用镜像。
+UnionFS（联合文件系统）：Union文件系统（UnionFS）是一种分层、轻量级并且高性能的文件系统，它支持<span style="color:red;">对文件系统的修改作为一次提交来一层层的叠加</span>，同时可以将不同目录挂载到同一个虚拟文件系统下(unite several directories into a single virtual filesystem)。Union 文件系统是 Docker 镜像的基础。<span style="color:blue;">镜像可以通过分层来进行继承</span>，基于基础镜像（没有父镜像），可以制作各种具体的应用镜像。
 
 特性：一次同时加载多个文件系统，但从外面看起来，只能看到一个文件系统，联合加载会把各层文件系统叠加起来，这样最终的文件系统会包含所有底层的文件和目录。
 
 #### 1.4.1.4，Docker镜像加载原理
 
 docker的镜像实际上由一层一层的文件系统组成，这种层级的文件系统UnionFS。
-bootfs(boot file system)主要包含bootloader和kernel, bootloader主要是引导加载kernel, Linux刚启动时会加载bootfs文件系统，<font color="red">在Docker镜像的最底层是引导文件系统bootfs</font>。这一层与我们典型的Linux/Unix系统是一样的，包含boot加载器和内核。当boot加载完成之后整个内核就都在内存中了，此时内存的使用权已由bootfs转交给内核，此时系统也会卸载bootfs。
+bootfs(boot file system)主要包含bootloader和kernel, bootloader主要是引导加载kernel, Linux刚启动时会加载bootfs文件系统，<span style="color:red;">在Docker镜像的最底层是引导文件系统bootfs</span>。这一层与我们典型的Linux/Unix系统是一样的，包含boot加载器和内核。当boot加载完成之后整个内核就都在内存中了，此时内存的使用权已由bootfs转交给内核，此时系统也会卸载bootfs。
 
 rootfs (root file system) ，在bootfs之上。包含的就是典型 Linux 系统中的 /dev, /proc, /bin, /etc 等标准目录和文件。rootfs就是各种不同的操作系统发行版，比如Ubuntu，Centos等等。
 
 <img src="./images/image-20240119171035079.png" alt="image-20240119171035079" style="zoom:33%;" />
 
-<font color="blue">平时我们安装进虚拟机的CentOS都是好几个G，为什么docker这里才200M？？</font>
+<span style="color:blue;">平时我们安装进虚拟机的CentOS都是好几个G，为什么docker这里才200M？？</span>
 
 ![image-20240119171129859](./images/image-20240119171129859.png)
 
@@ -769,7 +769,7 @@ Docker镜像层都是只读的，容器层是可写的。
 
 - 小总结
 
-  Docker中的镜像分层，<font color="red">支持通过扩展现有镜像，创建新的镜像</font>。类似Java继承于一个Base基础类，自己再按需扩展。
+  Docker中的镜像分层，<span style="color:red;">支持通过扩展现有镜像，创建新的镜像</span>。类似Java继承于一个Base基础类，自己再按需扩展。
   新镜像是从 base 镜像一层一层叠加生成的。每安装一个软件，就在现有镜像的基础上增加一层
 
   ![image-20240119200852185](./images/image-20240119200852185.png)
@@ -959,7 +959,7 @@ docker pull registry.cn-hangzhou.aliyuncs.com/atguiguwh/myubuntu:1.1
    
    ```
 
-   上述理由：docker默认不允许http方式推送镜像，通过配置选项来取消这个限制。====> <font color="blue">修改完后如果不生效，建议重启docker</font>。
+   上述理由：docker默认不允许http方式推送镜像，通过配置选项来取消这个限制。====> <span style="color:blue;">修改完后如果不生效，建议重启docker</span>。
 
 7. push推送到私服库
 
@@ -996,7 +996,7 @@ docker pull registry.cn-hangzhou.aliyuncs.com/atguiguwh/myubuntu:1.1
 --privileged=true
 ```
 
-Docker挂载主机目录访问<font color="red">如果出现cannot open directory .: Permission denied</font>
+Docker挂载主机目录访问<span style="color:red;">如果出现cannot open directory .: Permission denied</span>
 解决办法：在挂载目录后多加一个--privileged=true参数即可。
 
 如果是CentOS7安全模块会比之前系统版本加强，不安全的会先禁止，所以目录挂载的情况被默认为不安全的行为，在SELinux里面挂载目录被禁止掉了额，如果要开启，我们一般使用--privileged=true命令，扩大容器的权限解决挂载目录没有权限的问题，也即使用该参数，container内的root拥有真正的root权限，否则，container内的root只是外部的一个普通用户权限。
@@ -1004,7 +1004,7 @@ Docker挂载主机目录访问<font color="red">如果出现cannot open director
 ### 1.7.2，是什么
 
 卷就是目录或文件，存在于一个或多个容器中，由docker挂载到容器，但不属于联合文件系统，因此能够绕过Union File System提供一些用于持续存储或共享数据的特性；
-卷的设计目的就是<font color="red">数据的持久化</font>，完全独立于容器的生存周期，因此Docker不会在容器删除时删除其挂载的数据卷。
+卷的设计目的就是<span style="color:red;">数据的持久化</span>，完全独立于容器的生存周期，因此Docker不会在容器删除时删除其挂载的数据卷。
 
 - 一句话：有点类似我们Redis里面的rdb和aof文件
 
@@ -1018,7 +1018,7 @@ Docker挂载主机目录访问<font color="red">如果出现cannot open director
 
 ### 1.7.3，能干嘛
 
-将运用与运行的环境打包镜像，run后形成容器实例运行 ，但是我们对数据的要求希望是<font color="red">持久化的</font>
+将运用与运行的环境打包镜像，run后形成容器实例运行 ，但是我们对数据的要求希望是<span style="color:red;">持久化的</span>
 
 Docker容器产生的数据，如果不备份，那么当容器实例删除后，容器内的数据自然也就没有了。
 为了能保存数据在docker中我们使用卷。
@@ -1167,7 +1167,7 @@ Docker容器产生的数据，如果不备份，那么当容器实例删除后�
 
         1. 可能没有映射端口或者没有关闭防火墙
 
-           ![image-20240119232626122](./images/image-20240119232626122.png)
+           ![image-20240119232226175](./images/image-20240119232226175.png)
 
         2. 把webapps.dist日录换成webapps
 
@@ -1251,7 +1251,7 @@ Docker容器产生的数据，如果不备份，那么当容器实例删除后�
 
    之后的DB  有效，需要新建
 
-   结论：<font color="red">docker安装完MySQL并run出容器后，建议请先修改完字符集编码后再新建mysql库-表-插数据</font>。
+   结论：<span style="color:red;">docker安装完MySQL并run出容器后，建议请先修改完字符集编码后再新建mysql库-表-插数据</span>。
 
    ![image-20240120002514938](./images/image-20240120002514938.png)
 
@@ -1516,7 +1516,7 @@ Docker容器产生的数据，如果不备份，那么当容器实例删除后�
 
 ### 2.1.2，安装Redis集群——分布式存储案例
 
-<font color="red">**cluster(集群)模式-docker版哈希槽分区进行亿级数据存储**</font>
+<span style="color:red;">**cluster(集群)模式-docker版哈希槽分区进行亿级数据存储**</span>
 
 #### 2.1.2.1，面试题
 
@@ -1531,10 +1531,10 @@ Docker容器产生的数据，如果不备份，那么当容器实例删除后�
    2亿条记录就是2亿个k,v，我们单机不行必须要分布式多机，假设有3台机器构成一个集群，用户每次读写操作都是根据公式：
    hash(key) % N个机器台数，计算出哈希值，用来决定数据映射到哪一个节点上。
 
-   <font color="blue">优点：</font>
+   <span style="color:blue;">优点：</span>
    简单粗暴，直接有效，只需要预估好数据规划好节点，例如3台、8台、10台，就能保证一段时间的数据支撑。使用Hash算法让固定的一部分请求落到同一台服务器上，这样每台服务器固定处理一部分请求（并维护这些请求的信息），起到负载均衡+分而治之的作用。
 
-   <font color="blue">缺点：</font>
+   <span style="color:blue;">缺点：</span>
    原来规划好的节点，进行扩容或者缩容就比较麻烦了额，不管扩缩，每次数据变动导致节点有变动，映射关系需要重新进行计算，在服务器个数固定不变时没有问题，如果需要弹性扩容或故障停机的情况下，原来的取模公式就会发生变化：Hash(key)/3会变成Hash(key) /?。此时地址经过取余运算的结果将发生很大变化，根据公式获取的服务器也会变得不可控。
    某个redis机器宕机了，由于台数数量变化，会导致hash取余全部数据重新洗牌。
 
@@ -1543,20 +1543,20 @@ Docker容器产生的数据，如果不备份，那么当容器实例删除后�
     - 是什么
 
       一致性Hash算法背景
-     　　一致性哈希算法在1997年由麻省理工学院中提出的，设计目标是为了解决<font color="blue">分布式缓存数据<font color="red">变动和映射问题</font>，某个机器宕机了，分母数量改变了，自然取余数不OK了</font>。
+     　　一致性哈希算法在1997年由麻省理工学院中提出的，设计目标是为了解决<span style="color:blue;">分布式缓存数据<span style="color:red;">变动和映射问题</span>，某个机器宕机了，分母数量改变了，自然取余数不OK了</span>。
 
     - 能干嘛
 
       提出一致性Hash解决方案。目的是当服务器个数发生变动时，尽量减少影响客户端到服务器的映射关系。
 
-    - <font color="red">3大步骤</font>
+    - <span style="color:red;">3大步骤</span>
 
         1. **算法构建一致性哈希欢**
 
-           <font color="blue">一致性哈希环</font>
+           <span style="color:blue;">一致性哈希环</span>
            一致性哈希算法必然有个hash函数并按照算法产生hash值，这个算法的所有可能哈希值会构成一个全量集，这个集合可以成为一个hash空间[0,2^32-1]，这个是一个线性空间，但是在算法中，我们通过适当的逻辑控制将它首尾相连(0 = 2^32),这样让它逻辑上形成了一个环形空间。
 
-           它也是按照使用取模的方法，前面笔记介绍的节点取模法是对节点（服务器）的数量进行取模。而一致性Hash算法是对2^32取模，简单来说，<font color="red">一致性Hash算法将整个哈希值空间组织成一个虚拟的圆环</font>，如假设某哈希函数H的值空间为0-2^32-1（即哈希值是一个32位无符号整形），整个哈希环如下图：整个空间按顺时针方向组织，圆环的正上方的点代表0，0点右侧的第一个点代表1，以此类推，2、3、4、……直到2^32-1，也就是说0点左侧的第一个点代表2^32-1， 0和2^32-1在零点中方向重合，我们把这个由2^32个点组成的圆环称为Hash环。
+           它也是按照使用取模的方法，前面笔记介绍的节点取模法是对节点（服务器）的数量进行取模。而一致性Hash算法是对2^32取模，简单来说，<span style="color:red;">一致性Hash算法将整个哈希值空间组织成一个虚拟的圆环</span>，如假设某哈希函数H的值空间为0-2^32-1（即哈希值是一个32位无符号整形），整个哈希环如下图：整个空间按顺时针方向组织，圆环的正上方的点代表0，0点右侧的第一个点代表1，以此类推，2、3、4、……直到2^32-1，也就是说0点左侧的第一个点代表2^32-1， 0和2^32-1在零点中方向重合，我们把这个由2^32个点组成的圆环称为Hash环。
 
            <img src="./images/image-20240124223618500.png" alt="image-20240124223618500" style="zoom:67%;" />
 
@@ -1569,27 +1569,27 @@ Docker容器产生的数据，如果不备份，那么当容器实例删除后�
 
         3. **key落到服务器的落键规则**
 
-           当我们需要存储一个kv键值对时，首先计算key的hash值，hash(key)，将这个key使用相同的函数Hash计算出哈希值并确定此数据在环上的位置，<font color="red">从此位置沿环顺时针“行走”</font>，第一台遇到的服务器就是其应该定位到的服务器，并将该键值对存储在该节点上。
+           当我们需要存储一个kv键值对时，首先计算key的hash值，hash(key)，将这个key使用相同的函数Hash计算出哈希值并确定此数据在环上的位置，<span style="color:red;">从此位置沿环顺时针“行走”</span>，第一台遇到的服务器就是其应该定位到的服务器，并将该键值对存储在该节点上。
            如我们有Object A、Object B、Object C、Object D四个数据对象，经过哈希计算后，在环空间上的位置如下：根据一致性Hash算法，数据A会被定为到Node A上，B被定为到Node B上，C被定为到Node C上，D被定为到Node D上。
 
            <img src="./images/image-20240124224007828.png" alt="image-20240124224007828" style="zoom:67%;" />
 
     - 优点
 
-      <font color="blue">容错性</font>
-      假设Node C宕机，可以看到此时对象A、B、D不会受到影响，只有C对象被重定位到Node D。一般的，在一致性Hash算法中，如果一台服务器不可用，则<font color="red">受影响的数据仅仅是此服务器到其环空间中前一台服务器（即沿着逆时针方向行走遇到的第一台服务器）之间数据</font>，其它不会受到影响。简单说，就是C挂了，受到影响的只是B、C之间的数据，并且这些数据会转移到D进行存储。
+      <span style="color:blue;">容错性</span>
+      假设Node C宕机，可以看到此时对象A、B、D不会受到影响，只有C对象被重定位到Node D。一般的，在一致性Hash算法中，如果一台服务器不可用，则<span style="color:red;">受影响的数据仅仅是此服务器到其环空间中前一台服务器（即沿着逆时针方向行走遇到的第一台服务器）之间数据</span>，其它不会受到影响。简单说，就是C挂了，受到影响的只是B、C之间的数据，并且这些数据会转移到D进行存储。
 
       <img src="./images/image-20240124224454419.png" alt="image-20240124224454419" style="zoom:67%;" />
 
-      <font color="blue">扩展性</font>
+      <span style="color:blue;">扩展性</span>
       数据量增加了，需要增加一台节点NodeX，X的位置在A和B之间，那收到影响的也就是A到X之间的数据，重新把A到X的数据录入到X上即可，不会导致hash取余全部数据重新洗牌。
 
       <img src="./images/image-20240124224707272.png" alt="image-20240124224707272" style="zoom:67%;" />
 
     - 缺点
 
-      Hash环的<font color="blue">数据倾斜</font>问题
-      一致性Hash算法在服务<font color="red">节点太少</font>时，容易因为节点分布不均匀而造成<font color="red">数据倾斜</font>（被缓存的对象大部分集中缓存在某一台服务器上）问题，
+      Hash环的<span style="color:blue;">数据倾斜</span>问题
+      一致性Hash算法在服务<span style="color:red;">节点太少</span>时，容易因为节点分布不均匀而造成<span style="color:red;">数据倾斜</span>（被缓存的对象大部分集中缓存在某一台服务器上）问题，
       例如系统中只有两台服务器：
 
       ![image-20240124224831023](./images/image-20240124224831023.png)
@@ -1598,32 +1598,32 @@ Docker容器产生的数据，如果不备份，那么当容器实例删除后�
 
       为了在节点数目发生改变时尽可能少的迁移数据
 
-      将所有的存储节点排列在收尾相接的Hash环上，每个key在计算Hash后会<font color="red">顺时针</font>找到临近的存储节点存放。而当有节点加入或退出时仅影响该节点在Hash环上<font color="red">顺时针相邻的后续节点</font>。
+      将所有的存储节点排列在收尾相接的Hash环上，每个key在计算Hash后会<span style="color:red;">顺时针</span>找到临近的存储节点存放。而当有节点加入或退出时仅影响该节点在Hash环上<span style="color:red;">顺时针相邻的后续节点</span>。
 
-      <font color="blue">优点</font>
+      <span style="color:blue;">优点</span>
       加入和删除节点只影响哈希环中顺时针方向的相邻的节点，对其他节点无影响。
 
-      <font color="blue">缺点</font>
+      <span style="color:blue;">缺点</span>
       数据的分布和节点的位置有关，因为这些节点不是均匀的分布在哈希环上的，所以数据在进行存储时达不到均匀分布的效果。
 
 3. **哈希槽分区**
 
     - 是什么
 
-        1. <font color="blue">为什么出现“一致性哈希算法的数据倾斜问题”</font>
+        1. <span style="color:blue;">为什么出现“一致性哈希算法的数据倾斜问题”</span>
 
            哈希槽实质就是一个数组，数组[0,2^14 -1]形成hash slot空间。
 
-        2. <font color="blue">能干什么</font>
+        2. <span style="color:blue;">能干什么</span>
 
-           解决均匀分配的问题，<font color="red">在数据和节点之间又加入了一层，把这层称为哈希槽（slot），用于管理数据和节点之间的关系</font>，现在就相当于节点上放的是槽，槽里放的是数据。
+           解决均匀分配的问题，<span style="color:red;">在数据和节点之间又加入了一层，把这层称为哈希槽（slot），用于管理数据和节点之间的关系</span>，现在就相当于节点上放的是槽，槽里放的是数据。
 
            ![image-20240124225607242](./images/image-20240124225607242.png)
 
            槽解决的是粒度问题，相当于把粒度变大了，这样便于数据移动。
            哈希解决的是映射问题，使用key的哈希值来计算所在的槽，便于数据分配。
 
-        3. <font color="blue">多少个hash槽</font>
+        3. <span style="color:blue;">多少个hash槽</span>
 
            一个集群只能有16384个槽，编号0-16383（0-2^14-1）。这些槽会分配给集群中的所有主节点，分配策略没有要求。可以指定哪些编号的槽分配给哪个主节点。集群会记录节点和槽的对应关系。解决了节点和槽的关系后，接下来就需要对key求哈希值，然后对16384取余，余数是几key就落入对应的槽里。slot = CRC16(key) % 16384。以槽为单位移动数据，因为槽的数目是固定的，处理起来比较容易，这样数据移动问题就解决了。
 
@@ -1692,7 +1692,7 @@ Docker容器产生的数据，如果不备份，那么当容器实例删除后�
 
        ![image-20240126154641047](./images/image-20240126154641047.png)
 
-    4. 链接进入6381作为切入点，<font color="red">查看集群状态</font>
+    4. 链接进入6381作为切入点，<span style="color:red;">查看集群状态</span>
 
        ```shell
        #链接进入6381作为切入点，查看节点状态
@@ -1943,7 +1943,7 @@ DockerFile是用来构建Docker镜像的文本文件，是由一条条构建镜�
 
 #### 2.2.2.1，DockerFile内容基础知识
 
-1. 每条保留字指令都<font color="red">必须为大写字母</font>且后面要跟随至少一个参数
+1. 每条保留字指令都<span style="color:red;">必须为大写字母</span>且后面要跟随至少一个参数
 2. 指令按照从上到下，顺序执行
 3. #表示注释
 4. 每条指令都会创建一个新的镜像层并对镜像进行提交
@@ -2032,7 +2032,7 @@ DockerFile是用来构建Docker镜像的文本文件，是由一条条构建镜�
 
     - 注意：
 
-      Dockerfle中可以有多个CMD指令，<font color="red">但只有最后一个生效，CMD会被 docker run 之后的参数替换</font>。
+      Dockerfle中可以有多个CMD指令，<span style="color:red;">但只有最后一个生效，CMD会被 docker run 之后的参数替换</span>。
 
       参考官网Tomcat的dockerfile演示，最后一行命令
 
@@ -2050,7 +2050,7 @@ DockerFile是用来构建Docker镜像的文本文件，是由一条条构建镜�
         - CMD是在docker run 时运行
         - RUN是在docker build 时运行
 
-- ENTRYPOINT——也是用来指定一个容器启动时要运行的命令，类似CMD指令，<font color="red">但是ENTRYPOINT不会被docker run 后面的命令覆盖</font>，而且这些命令行参数<font color="red">会被当做参数送给ENTRYPOINT指令指定的程序</font>。
+- ENTRYPOINT——也是用来指定一个容器启动时要运行的命令，类似CMD指令，<span style="color:red;">但是ENTRYPOINT不会被docker run 后面的命令覆盖</span>，而且这些命令行参数<span style="color:red;">会被当做参数送给ENTRYPOINT指令指定的程序</span>。
 
     - 命令格式和案例说明
 
@@ -2439,7 +2439,7 @@ DockerFile是用来构建Docker镜像的文本文件，是由一条条构建镜�
 
     - virbr0
 
-      在CentOS7的安装过程中如果有<font color="red">选择相关虚拟化的的服务安装系统后</font>，启动网卡时会发现有一个以网桥连接的私网地址的virbr0网卡(virbr0网卡：它还有一个固定的默认IP地址192.168.122.1)，是做虚拟机网桥的使用的，其作用是为连接其上的虚机网卡提供 NAT访问外网的功能。
+      在CentOS7的安装过程中如果有<span style="color:red;">选择相关虚拟化的的服务安装系统后</span>，启动网卡时会发现有一个以网桥连接的私网地址的virbr0网卡(virbr0网卡：它还有一个固定的默认IP地址192.168.122.1)，是做虚拟机网桥的使用的，其作用是为连接其上的虚机网卡提供 NAT访问外网的功能。
 
       我们之前学习Linux安装，勾选安装系统的时候附带了libvirt服务才会生成的一个东西，如果不需要可以直接将libvirtd服务卸载，yum remove libvirt-libs.x86_64
 
@@ -2514,7 +2514,7 @@ container模式:使用--networkcontainer:NAME或者容器ID指定
 
     - 是什么
 
-      Docker 服务默认会创建一个 docker0 网桥（其上有一个 docker0 内部接口），该桥接网络的名称为docker0，它在<font color="red">内核层</font>连通了其他的物理或虚拟网卡，这就将所有容器和本地主机都放到<font color="red">同一个物理网络</font>。Docker 默认指定了 docker0 接口 的 IP 地址和子网掩码，<font color="red">让主机和容器之间可以通过网桥相互通信</font>。
+      Docker 服务默认会创建一个 docker0 网桥（其上有一个 docker0 内部接口），该桥接网络的名称为docker0，它在<span style="color:red;">内核层</span>连通了其他的物理或虚拟网卡，这就将所有容器和本地主机都放到<span style="color:red;">同一个物理网络</span>。Docker 默认指定了 docker0 接口 的 IP 地址和子网掩码，<span style="color:red;">让主机和容器之间可以通过网桥相互通信</span>。
 
       ```shell
       # 查看 bridge 网络的详细信息，并通过 grep 获取名称项
@@ -2568,7 +2568,7 @@ container模式:使用--networkcontainer:NAME或者容器ID指定
 
         - 说明
 
-          容器将<font color="red">不会获得</font>一个独立的Network Namespace， 而是和宿主机共用一个Network Namespace。<font color="red">容器将不会虚拟出自己的网卡而是使用宿主机的IP和端口</font>。
+          容器将<span style="color:red;">不会获得</span>一个独立的Network Namespace， 而是和宿主机共用一个Network Namespace。<span style="color:red;">容器将不会虚拟出自己的网卡而是使用宿主机的IP和端口</span>。
 
           <img src="./images/image-20240127214110882.png" alt="image-20240127214110882" style="zoom:67%;" />
 
@@ -2666,7 +2666,7 @@ container模式:使用--networkcontainer:NAME或者容器ID指定
 
       ![image-20240127215623913](./images/image-20240127215623913.png)
 
-      <font color="blue">15: eth0@if16: 消失了。。。。。。关闭alpine1，再看看alpine2</font>
+      <span style="color:blue;">15: eth0@if16: 消失了。。。。。。关闭alpine1，再看看alpine2</span>
 
       ![image-20240127215639774](./images/image-20240127215639774.png)
 
@@ -2687,7 +2687,7 @@ container模式:使用--networkcontainer:NAME或者容器ID指定
 
           上述成功启动并用docker exec进入各自容器实例内部
 
-          <font color="red">问题：</font>
+          <span style="color:red;">问题：</span>
 
           按照IP地址ping是ok的
 
@@ -2744,7 +2744,7 @@ Docker 运行的基本流程为：
 
 ### 2.5.1，是什么
 
-Compose 是 Docker 公司推出的一个工具软件，可以管理多个 Docker 容器组成一个应用。你需要定义一个 YAML 格式的配置文件docker-compose.yml，<font color="red">写好多个容器之间的调用关系</font>。然后，只要一个命令，就能同时启动/关闭这些容器。
+Compose 是 Docker 公司推出的一个工具软件，可以管理多个 Docker 容器组成一个应用。你需要定义一个 YAML 格式的配置文件docker-compose.yml，<span style="color:red;">写好多个容器之间的调用关系</span>。然后，只要一个命令，就能同时启动/关闭这些容器。
 
 Docker-Compose是Docker官方的开源项目，负责实现对Docker容器集群的快速编排。
 
@@ -2756,7 +2756,7 @@ docker建议我们每一个容器中只运行一个服务,因为docker容器本�
 
 例如要实现一个Web微服务项目，除了Web服务容器本身，往往还需要再加上后端的数据库mysql服务容器，redis服务器，注册中心eureka，甚至还包括负载均衡容器等等。。。。。。
 
-Compose允许用户通过一个单独的<font color="blue">docker-compose.yml模板文件</font>（YAML 格式）来定义<font color="red">一组相关联的应用容器为一个项目（project）</font>。
+Compose允许用户通过一个单独的<span style="color:blue;">docker-compose.yml模板文件</span>（YAML 格式）来定义<span style="color:red;">一组相关联的应用容器为一个项目（project）</span>。
 
 可以很容易地用一个配置文件定义一个多容器的应用，然后使用一条指令安装这个应用的所有依赖，完成构建。Docker-Compose 解决了容器与容器之间如何管理编排的问题。
 
@@ -2801,7 +2801,7 @@ Compose允许用户通过一个单独的<font color="blue">docker-compose.yml模
 
     - 工程（project）
 
-      由一组关联的应用容器组成的一个<font color="red">完整业务单元</font>，在docker-compose.yml文件中定义。
+      由一组关联的应用容器组成的一个<span style="color:red;">完整业务单元</span>，在docker-compose.yml文件中定义。
 
 ### 2.5.5，Compose使用的三个步骤
 
@@ -3775,7 +3775,7 @@ docker-compose stop      					# 停止服务
 
 
 
-#### 2.5.7.2，<font color="red">不用Compose</font>
+#### 2.5.7.2，<span style="color:red;">不用Compose</span>
 
 1. 单独的mysql容器实例
 
@@ -3837,7 +3837,7 @@ http://localhost:你的微服务端口/swagger-ui.html#/
 2. 多个run命令..…
 3. 容器间的启停或宕机，有可能导致IP地址对应的容器实例变化，映射出错，要么生产IP写死(可以但是不推荐)，要么通过服务调用
 
-#### 2.5.7.5，<font color="green">使用Compose</font>，服务编排
+#### 2.5.7.5，<span style="color:green;">使用Compose</span>，服务编排
 
 1. 编写docker-compose.yml文件
 
@@ -4033,13 +4033,13 @@ Portainer 是一款轻量级的应用，它提供了图形化界面，用于方�
 
   ![image-20240203181202712](./images/image-20240203181202712.png)
 
-  <font color="blue">docker stats命令的结果</font>
+  <span style="color:blue;">docker stats命令的结果</span>
 
   ![](./images/1706955159614.jpg)
 
 - 问题
 
-  通过docker stats命令可以很方便的看到当前宿主机上所有容器的CPU,内存以及网络流量等数据，<font color="red">一般小公够用了。。。。</font>
+  通过docker stats命令可以很方便的看到当前宿主机上所有容器的CPU,内存以及网络流量等数据，<span style="color:red;">一般小公够用了。。。。</span>
 
   但是，docker stats统计结果只能是当前宿主机的全部容器，数据资料是实时的，没有地方存储、没有健康指标过线预警等功能
 

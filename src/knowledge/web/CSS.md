@@ -2,7 +2,7 @@
 title: CSS
 icon: laptop-code
 category:
-  - web
+  - Web
 ---
 
 ## 一，CSS初识
